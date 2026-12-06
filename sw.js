@@ -1,6 +1,6 @@
 import {catalog} from './catalog.js';
 
-const release='base-forte-v1';
+const release='base-forte-v2';
 const shell=['./','./index.html','./style.css','./app.js','./model.js','./catalog.js',
  './manifest.webmanifest','./media/icon-192.png','./media/icon-512.png','./media/hero.webp'];
 const media=catalog.flatMap(exercise=>['female','male'].flatMap(model=>['webp','mp4'].map(ext=>

@@ -23,3 +23,12 @@ Os caminhos são relativos à pasta publicada. O ZIP contém o projeto completo 
 - O guia referencia as recomendações da OMS e apresenta um exemplo de intervalo com trenó ajustável.
 
 As poses fotográficas da biblioteca reutilizam recursos originais do projeto NetGames Fit do mesmo autor, além de demonstrações criadas para o Base Forte. A interface, a estrutura de dados e o projeto de hospedagem são próprios do Base Forte.
+
+## Versão 2.0
+
+- **Treino** com início compacto e atalhos para rotina e modo teste.
+- Marcação e desfazer série, descanso ajustável e revisão antes de salvar.
+- **Evolução** com correção de séries, exclusão reversível e filtros por período.
+- **Ajustes** com padrão de descanso, som, reprodução, modelo e backup.
+- 24 exercícios com 48 demonstrações em MP4. Seis movimentos e quatro rotinas foram adicionados.
+- A atualização usa a mesma chave de dados da versão 1.0. Publique na mesma URL para manter acesso aos dados locais já existentes.
