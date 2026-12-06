@@ -1,1 +1,1 @@
-{"name":"base-forte","version":"2.0.0","private":true,"type":"module","scripts":{"test":"node --test"}}
+{"name":"netgames-pro-fit","version":"2.1.0","private":true,"type":"module","scripts":{"test":"node --test"}}

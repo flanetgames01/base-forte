@@ -108,3 +108,18 @@ test('dados v1 permanecem acessíveis ao migrar',()=>{
  assert.equal(restored.settings.rest,60);
  assert.equal(normalize({...restored,plans:{0:{items:[{id:'invalid'}]}}}),null);
 });
+
+test('evolução usa dados registrados e separa carga, repetições e tempo', async()=>{
+ const {previousResult,exerciseProgress}=await import('../model.js');
+ const history=[
+  {date:'2026-12-06',entries:[{id:'row',mode:'reps',actual:12,load:10},{id:'row',mode:'reps',actual:10,load:12}]},
+  {date:'2026-12-04',entries:[{id:'row',mode:'reps',actual:8,load:9},{id:'sled',mode:'time',actual:20,load:null}]},
+  {date:'2026-12-06',entries:[{id:'row',mode:'reps',actual:15,load:null}]}
+ ];
+ assert.equal(previousResult(history,'row','reps').load,12);
+ assert.equal(previousResult(history,'row','time'),null);
+ assert.deepEqual(exerciseProgress(history,'row','load').map(p=>p.value),[9,12]);
+ assert.deepEqual(exerciseProgress(history,'row','reps').map(p=>p.value),[8,15]);
+ assert.deepEqual(exerciseProgress(history,'sled','time').map(p=>p.value),[20]);
+ assert.deepEqual(normalize({...empty(),favorites:['row','row','inexistente']}).favorites,['row']);
+});

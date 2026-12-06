@@ -1,4 +1,4 @@
-# Base Forte
+# NetGames Pro Fit
 
 Projeto web independente para calistenia e treino de força, com layout responsivo e instalação como PWA no Android. Não requer servidor de aplicação, login ou biblioteca de terceiros.
 
@@ -32,3 +32,9 @@ As poses fotográficas da biblioteca reutilizam recursos originais do projeto Ne
 - **Ajustes** com padrão de descanso, som, reprodução, modelo e backup.
 - 24 exercícios com 48 demonstrações em MP4. Seis movimentos e quatro rotinas foram adicionados.
 - A atualização usa a mesma chave de dados da versão 1.0. Publique na mesma URL para manter acesso aos dados locais já existentes.
+
+## Versão 2.1
+
+NetGames Pro Fit é a nova identidade do Base Forte. Para atualizar a instalação existente, envie os arquivos à mesma pasta do GitHub Pages. Os dados locais, a chave de armazenamento, o escopo e o identificador da PWA continuam compatíveis com a versão anterior. Quando a versão antiga estiver em uso, feche e reabra o app para o navegador ativar o novo cache.
+
+As abas são Hoje, Treinos, Evolução e Ajustes. Treinos contém o plano e a biblioteca. O gráfico de Evolução mostra o maior valor registrado no dia para cada métrica e exercício. A referência Última vez mostra a última série do movimento e do tipo de meta correspondente no treino salvo mais recente.

@@ -1,7 +1,7 @@
 import {byId} from './catalog.js';
 
 export const defaults={test:false,rest:60,sound:false,autoplay:false,loop:true};
-export const empty=()=>({plans:{},history:[],active:null,deleted:null,model:'female',settings:{...defaults}});
+export const empty=()=>({plans:{},history:[],active:null,deleted:null,favorites:[],model:'female',settings:{...defaults}});
 export const weekday=(date=new Date())=>(date.getDay()+6)%7;
 
 export function localDate(date=new Date()){
@@ -132,6 +132,25 @@ export function normalize(saved){
  for(const key of ['test','sound','autoplay','loop'])if(typeof raw[key]==='boolean')settings[key]=raw[key];
  if(Number.isInteger(raw.rest)&&raw.rest>=0&&raw.rest<=900)settings.rest=raw.rest;
  return {...empty(),plans:saved.plans,history:saved.history,
+  favorites:Array.isArray(saved.favorites)?[...new Set(saved.favorites.filter(id=>Object.hasOwn(byId,id)))]:[],
   active:active&&!active.test?{...active,undo:validUndo(active)?active.undo:null}:null,model:saved.model==='male'?'male':'female',settings,
   deleted:saved.deleted&&Number.isInteger(saved.deleted.index)&&saved.deleted.index>=0&&validRecord(saved.deleted.record)?saved.deleted:null};
+}
+
+export function previousResult(history,id,mode){
+ const recent=history.filter(log=>log.entries.some(e=>e.id===id&&e.mode===mode&&!e.skipped))
+  .sort((a,b)=>b.date.localeCompare(a.date))[0];
+ return recent?.entries.findLast(e=>e.id===id&&e.mode===mode&&!e.skipped)||null;
+}
+
+export function exerciseProgress(history,id,metric){
+ const points=new Map();
+ for(const log of history){
+  for(const entry of log.entries){
+   if(entry.id!==id||entry.skipped)continue;
+   const value=metric==='load'?entry.load:entry.mode===metric?entry.actual:null;
+   if(Number.isFinite(value))points.set(log.date,Math.max(points.get(log.date)??value,value));
+  }
+ }
+ return [...points].sort(([a],[b])=>a.localeCompare(b)).map(([date,value])=>({date,value}));
 }
